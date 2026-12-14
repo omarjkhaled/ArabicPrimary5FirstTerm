@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E8590C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="نجوم العربية">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>نجوم العربية – الصف الخامس</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FFF8EC;font-family:'Cairo','Segoe UI',Tahoma,system-ui,sans-serif;color:#2B2A4C;min-height:100vh}
+button{font-family:inherit;cursor:pointer;color:#2B2A4C}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 28px;background:#fff;border-bottom:3px solid #F3E3C3;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px}
+.logo{width:42px;height:42px;border-radius:12px;background:#E8590C;color:#fff;display:grid;place-items:center;font-size:24px}
+.stars{font-weight:800;font-size:20px;color:#B7791F}
+main{max-width:980px;margin:0 auto;padding:24px 18px 60px}
+h1{margin:0;font-size:clamp(30px,6vw,46px);font-weight:800;line-height:1.2}
+.sub{margin:6px 0 0;font-size:19px;color:#5C5A80;font-weight:500}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin:24px 0}
+.card{border:3px solid transparent;border-radius:24px;padding:22px 18px;text-align:center;color:#fff;font-weight:800;transition:transform .15s;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.card:hover{transform:translateY(-4px)}
+.card .em{font-size:50px;line-height:1}
+.card .t{font-size:26px}
+.card .d{font-size:15px;font-weight:500;opacity:.95}
+.card .b{font-size:16px;background:rgba(255,255,255,.25);padding:2px 14px;border-radius:999px}
+.panel{background:#fff;border:3px solid #F3E3C3;border-radius:26px;padding:26px;max-width:760px;margin:20px auto;text-align:center}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.bar{flex:1;height:14px;background:#F3E3C3;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:#2F9E44;width:0;transition:width .3s}
+.home{border:2px solid #F3E3C3;background:#fff;border-radius:12px;padding:6px 14px;font-size:16px;font-weight:700}
+.tag{display:inline-block;background:#FFF0D6;color:#B35A00;border-radius:99px;padding:2px 14px;font-weight:700;font-size:15px;margin-bottom:10px}
+.q{font-size:clamp(24px,4.5vw,32px);font-weight:800;line-height:1.7;margin:6px 0 16px}
+.q .sent{display:block;font-size:clamp(26px,5vw,36px);background:#F6F3FF;border-radius:16px;padding:10px 14px;margin-top:8px}
+mark{background:#FFE066;color:#2B2A4C;border-radius:8px;padding:0 8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{border:3px solid #E6DCC8;background:#fff;border-radius:18px;padding:14px 10px;font-size:clamp(20px,4vw,26px);font-weight:700;min-height:64px;line-height:1.4}
+.opt:hover{border-color:#E8590C}
+.opt.ok{background:#D3F9D8;border-color:#2F9E44}
+.opt.bad{background:#FFE3E3;border-color:#E03131}
+.opt.glow{animation:glow 1s infinite;background:#D3F9D8;border-color:#2F9E44}
+@keyframes glow{50%{box-shadow:0 0 0 8px rgba(47,158,68,.3)}}
+.hint{margin-top:14px;background:#FFF4CC;border-radius:14px;padding:10px 14px;font-weight:600;font-size:18px;display:none}
+.speak{border:2px solid #E6DCC8;background:#fff;border-radius:50%;width:44px;height:44px;font-size:20px;margin-inline-start:8px}
+.big{font-size:64px;margin:0}
+.btn{background:#E8590C;color:#fff;border:0;border-radius:16px;padding:12px 28px;font-size:22px;font-weight:800;margin:6px}
+.btn.alt{background:#fff;color:#E8590C;border:3px solid #E8590C}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
+.pc{position:fixed;top:-20px;width:10px;height:14px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (max-width:720px){
+ header{padding:10px 14px}
+ .brand{font-size:19px}.logo{width:34px;height:34px;font-size:18px}
+ main{padding:14px 12px 40px}
+ .panel{padding:16px 12px;margin:12px 0}
+ .opts{gap:8px}
+ .opt{padding:10px 6px}
+ .card{min-height:150px;padding:14px}
+}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-user-select:none;user-select:none}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">ع</div><span>نجوم العربية</span></div>
+ <div class="stars" id="totalStars">⭐ 0</div>
+</header>
+<main id="app"></main>
+<div id="confetti"></div>
+
+<script>
+/* ============ أدوات ============ */
+const R=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuffle(a).slice(0,n);
+const uniq=a=>[...new Set(a)];
+
+function mcq(tag,q,correct,pool,hint,n=3){
+  const wr=pick(uniq(pool).filter(x=>x!==correct),n);
+  return {tag,q,opts:shuffle([correct,...wr]),ans:correct,hint};
+}
+
+/* ============ المفردات من الكتاب ============ */
+// w=الكلمة m=المعنى ant=المضاد pl=الجمع (من الدرس)
+const V={
+ u1:[
+  {w:'موسمه',m:'وقت ظهوره',pl:['موسم','مواسم']},
+  {w:'يبلغ',m:'يصل'},
+  {w:'يُطلق عليه',m:'يُسمّى'},
+  {w:'عقبة',m:'عائق أو مانع',pl:['عقبة','عقبات']},
+  {w:'يحنو على',m:'يعطف على'},
+  {w:'يجلب',m:'يُحضر'},
+  {w:'اقتصد',m:'توسّط واعتدل',ant:['اقتصد','أسرف']},
+  {w:'اختتم',m:'أتمّ وأنهى',ant:['اختتم','بدأ']},
+  {w:'الخارقة',m:'المعجزة',ant:['الخارقة','العادية']},
+  {w:'تنال',m:'تحصل على'},
+  {w:'عقب',m:'بعد',pl:['عقب','أعقاب']},
+  {w:'الطرائق',m:'جمع كلمة «طريقة»',pl:['طريقة','الطرائق']},
+  {w:'تبدو',m:'تظهر'},
+  {w:'يستلزم',m:'يتطلّب'},
+  {w:'متوّج',m:'على رأسه تاج، أو أُعلن فوزه'},
+  {w:'لعلّ',m:'حرف يفيد الرجاء'},
+  {w:'الكوثر',m:'نهر في الجنة'},
+  {w:'ريّان',m:'ممتلئ بالماء'},
+  {w:'أبهى',m:'أجمل',ant:['أبهى','أقبح']},
+  {w:'القدس',m:'الطاهر المبارك'},
+  {w:'المنوال',m:'آلة ينسج عليها الثياب'},
+  {w:'الأنور',m:'الأكثر بياضًا'},
+  {w:'منبعه',m:'مصدره',ant:['منبعه','مصبّه']},
+  {w:'العنبر',m:'نوع من العطر رائحته طيبة'},
+ ],
+ u2:[
+  {w:'حان',m:'اقترب'},
+  {w:'عبر',m:'خلال'},
+  {w:'أقصى',m:'أبعد',ant:['أقصى','أقرب']},
+  {w:'أقرّ',m:'وافق ورضي',ant:['أقرّ','عارض']},
+  {w:'الشفرة',m:'رمز يُستعمل للتفاهم السرّي',pl:['شفرة','الشفرات']},
+  {w:'فكّ',m:'حلّ'},
+  {w:'يخشى',m:'يخاف'},
+  {w:'تستغرق',m:'تحتاج إلى وقت طويل'},
+  {w:'الحمام الزاجل',m:'نوع من الحمام يُرسل لمسافات بعيدة بالرسائل'},
+  {w:'لهفة',m:'شوق شديد'},
+  {w:'يطرق',m:'يدقّ'},
+ ],
+ u3:[
+  {w:'زاهية',m:'براقة الألوان',ant:['زاهية','باهتة']},
+  {w:'مزخرفة',m:'مزيّنة بالنقوش'},
+  {w:'أنيقة',m:'جميلة المظهر'},
+  {w:'اندمج',m:'انسجم مع الآخرين'},
+  {w:'أزياء',m:'ملابس',pl:['زيّ','أزياء']},
+ ]
+};
+const ROOTS=[['هزيمة','هزم'],['مهزوم','هزم'],['هزائم','هزم'],['تجربة','جرب'],['مجرِّب','جرب'],['تفكير','فكر'],['فكرة','فكر'],['مفكِّر','فكر'],['انتصر','نصر'],['يستلزم','لزم'],['مشكلة','شكل']];
+const ROOTSET=['هزم','جرب','فكر','نصر','لزم','شكل'];
+
+function gVocabMeaning(units){return()=>{const pool=units.flatMap(u=>V[u]);const e=pool[R(pool.length)];
+ return mcq('معنى الكلمة',`ما معنى كلمة <mark>${e.w}</mark> ؟`,e.m,pool.map(x=>x.m),'ارجع إلى المفردات الجديدة في الدرس، وتذكّر الجملة التي وردت فيها الكلمة.',3)}}
+function gAnt(units){return()=>{const pool=units.flatMap(u=>V[u]).filter(e=>e.ant);if(!pool.length)return gVocabMeaning(units)();const e=pool[R(pool.length)];
+ return mcq('المضاد',`ما <mark>مضاد</mark> كلمة <mark>${e.ant[0]}</mark> ؟`,e.ant[1],pool.map(x=>x.ant[1]).concat(['قريب','كثير','سريع']),'المضاد هو الكلمة التي تعطي المعنى المعاكس.',3)}}
+function gPlural(units){return()=>{const pool=units.flatMap(u=>V[u]).filter(e=>e.pl);if(!pool.length)return gVocabMeaning(units)();const e=pool[R(pool.length)];
+ if(Math.random()<.5)return mcq('الجمع',`ما <mark>جمع</mark> كلمة <mark>${e.pl[0]}</mark> ؟`,e.pl[1],pool.map(x=>x.pl[1]).concat(['كُتُب','أيام']),'فكّر في الكلمة إذا صارت أكثر من واحد.',3);
+ return mcq('المفرد',`ما <mark>مفرد</mark> كلمة <mark>${e.pl[1]}</mark> ؟`,e.pl[0],pool.map(x=>x.pl[0]).concat(['كتاب','يوم']),'المفرد هو الكلمة التي تدل على واحد.',3)}}
+function gRoot(){return()=>{const e=ROOTS[R(ROOTS.length)];
+ return mcq('الجذر',`ما <mark>جذر</mark> كلمة <mark>${e[0]}</mark> ؟`,e[1],ROOTSET,'احذف الحروف الزائدة (مثل التاء والميم والألف) وانظر إلى الحروف الأصلية.',3)}}
+
+/* ============ المفعول به ============ */
+// f=الفاعل m=المفعول به v=الفعل  t: s مفرد، k جمع تكسير، fs جمع مؤنث سالم، d مثنى، ms جمع مذكر سالم
+const OBJ=[
+ {s:'شكرَ التلميذُ المعلمَ.',v:'شكرَ',f:'التلميذُ',m:'المعلمَ',t:'s'},
+ {s:'سقى الفلاحُ الأرضَ.',v:'سقى',f:'الفلاحُ',m:'الأرضَ',t:'s'},
+ {s:'احترمَ القدماءُ نهرَ النيلِ.',v:'احترمَ',f:'القدماءُ',m:'نهرَ',t:'s'},
+ {s:'قرأَ التلميذُ الكتابَ.',v:'قرأَ',f:'التلميذُ',m:'الكتابَ',t:'s'},
+ {s:'سمعَ ماجدٌ زقزقةَ العصافيرِ.',v:'سمعَ',f:'ماجدٌ',m:'زقزقةَ',t:'s'},
+ {s:'زارتْ فاطمةُ المتحفَ.',v:'زارتْ',f:'فاطمةُ',m:'المتحفَ',t:'s'},
+ {s:'يفسدُ التلوثُ ماءَ النيلِ.',v:'يفسدُ',f:'التلوثُ',m:'ماءَ',t:'s'},
+ {s:'رتّبتْ سميرةُ الغرفةَ.',v:'رتّبتْ',f:'سميرةُ',m:'الغرفةَ',t:'s'},
+ {s:'يعرفُ المصريونَ أهميةَ النيلِ.',v:'يعرفُ',f:'المصريونَ',m:'أهميةَ',t:'s'},
+ {s:'قضتِ الأسرةُ الإجازةَ.',v:'قضتِ',f:'الأسرةُ',m:'الإجازةَ',t:'s'},
+ {s:'قرأَ الطالبُ الكتبَ.',v:'قرأَ',f:'الطالبُ',m:'الكتبَ',t:'k'},
+ {s:'حملَ العاملُ الصناديقَ.',v:'حملَ',f:'العاملُ',m:'الصناديقَ',t:'k'},
+ {s:'زرعَ الفلاحُ الأشجارَ.',v:'زرعَ',f:'الفلاحُ',m:'الأشجارَ',t:'k'},
+ {s:'أرسلَ الساعي الرسائلَ.',v:'أرسلَ',f:'الساعي',m:'الرسائلَ',t:'k'},
+ {s:'كرّمَ المديرُ المعلماتِ.',v:'كرّمَ',f:'المديرُ',m:'المعلماتِ',t:'fs'},
+ {s:'سقتِ الفتاةُ الزهراتِ.',v:'سقتِ',f:'الفتاةُ',m:'الزهراتِ',t:'fs'},
+ {s:'قرأَ الطالبُ المجلاتِ.',v:'قرأَ',f:'الطالبُ',m:'المجلاتِ',t:'fs'},
+ {s:'شاهدَ الأطفالُ السياراتِ.',v:'شاهدَ',f:'الأطفالُ',m:'السياراتِ',t:'fs'},
+ {s:'كرّمَ المديرُ الطالبَيْنِ.',v:'كرّمَ',f:'المديرُ',m:'الطالبَيْنِ',t:'d'},
+ {s:'رأيتُ المعلمَيْنِ في الحديقةِ.',v:'رأيتُ',f:'التاء',m:'المعلمَيْنِ',t:'d'},
+ {s:'زارَ أحمدُ الصديقَيْنِ.',v:'زارَ',f:'أحمدُ',m:'الصديقَيْنِ',t:'d'},
+ {s:'شكرَ الأستاذُ المجتهدينَ.',v:'شكرَ',f:'الأستاذُ',m:'المجتهدينَ',t:'ms'},
+ {s:'كرّمَ الوزيرُ المعلمينَ.',v:'كرّمَ',f:'الوزيرُ',m:'المعلمينَ',t:'ms'},
+ {s:'زارَ الرئيسُ العاملينَ.',v:'زارَ',f:'الرئيسُ',m:'العاملينَ',t:'ms'},
+];
+const SIGN={s:'الفتحة',k:'الفتحة',fs:'الكسرة',d:'الياء',ms:'الياء'};
+const SIGNWHY={s:'المفرد ينصب بالفتحة.',k:'جمع التكسير ينصب بالفتحة.',fs:'جمع المؤنث السالم ينصب بالكسرة.',d:'المثنى ينصب بالياء.',ms:'جمع المذكر السالم ينصب بالياء.'};
+const mark=(s,w)=>s.replace(w,`<mark>${w}</mark>`);
+const sentQ=(title,s)=>`${title}<span class="sent">${s}</span>`;
+
+function gObjPick(types){return()=>{const L=OBJ.filter(o=>types.includes(o.t));const o=L[R(L.length)];
+ const other=OBJ.filter(x=>x!==o);const x=other[R(other.length)].m;
+ return mcq('المفعول به',sentQ('ما <mark>المفعول به</mark> في الجملة؟',o.s),o.m,[o.v,o.f,x,...OBJ.map(z=>z.f)].filter(z=>z!==o.m),'المفعول به: الاسم الذي يقع عليه فعل الفاعل. اسأل: ماذا (أو مَن) وقع عليه الفعل؟',3)}}
+function gObjRole(types){return()=>{const L=OBJ.filter(o=>types.includes(o.t)&&o.f!=='التاء');const o=L[R(L.length)];
+ const useM=Math.random()<.6;const w=useM?o.m:o.f;
+ return {tag:'الإعراب',q:sentQ('ما الموقع الإعرابي للكلمة الملوّنة؟',mark(o.s,w)),opts:shuffle(['فاعل','مفعول به','فعل']),ans:useM?'مفعول به':'فاعل',hint:'الفاعل: من قام بالفعل (مرفوع). المفعول به: من وقع عليه الفعل (منصوب).'}}}
+function gObjSign(types){return()=>{const L=OBJ.filter(o=>types.includes(o.t));const o=L[R(L.length)];
+ return {tag:'علامة النصب',q:sentQ(`ما علامة نصب المفعول به <mark>${o.m}</mark> ؟`,o.s),opts:shuffle(['الفتحة','الكسرة','الياء','الضمة']),ans:SIGN[o.t],hint:'تذكّر: '+'المفرد وجمع التكسير ← الفتحة، جمع المؤنث السالم ← الكسرة، المثنى وجمع المذكر السالم ← الياء.'}}}
+
+/* ============ المفعول لأجله + الظرف ============ */
+const LAJLIH=[
+ {s:'وقفَ الطلابُ احترامًا للعلَمِ.',w:'احترامًا',o:['وقفَ','الطلابُ','للعلَمِ'],why:'احترامًا'},
+ {s:'ذاكرَ الطالبُ رغبةً في النجاحِ.',w:'رغبةً',o:['ذاكرَ','الطالبُ','النجاحِ']},
+ {s:'سافرَ أحمدُ طلبًا للعلمِ.',w:'طلبًا',o:['سافرَ','أحمدُ','للعلمِ']},
+ {s:'هربَ الأرنبُ خوفًا من الثعلبِ.',w:'خوفًا',o:['هربَ','الأرنبُ','الثعلبِ']},
+ {s:'تصدّقَ الرجلُ رغبةً في الثوابِ.',w:'رغبةً',o:['تصدّقَ','الرجلُ','الثوابِ']},
+ {s:'ساعدَ الولدُ صديقَهُ حبًّا فيهِ.',w:'حبًّا',o:['ساعدَ','الولدُ','صديقَهُ']},
+ {s:'صفّقَ الجمهورُ إعجابًا بالفريقِ.',w:'إعجابًا',o:['صفّقَ','الجمهورُ','بالفريقِ']},
+];
+function gLajlih(){return()=>{const o=LAJLIH[R(LAJLIH.length)];
+ return mcq('المفعول لأجله',sentQ('ما <mark>المفعول لأجله</mark> في الجملة؟',o.s),o.w,o.o,'المفعول لأجله مصدر منصوب يبيّن سبب حدوث الفعل، ويجيب عن السؤال: لماذا؟',3)}}
+const ZAR=[
+ {s:'سافرَ أبي صباحًا.',w:'صباحًا',t:'ظرف زمان'},
+ {s:'جلسَ التلميذُ أمامَ المعلمِ.',w:'أمامَ',t:'ظرف مكان'},
+ {s:'عدتُ من المدرسةِ مساءً.',w:'مساءً',t:'ظرف زمان'},
+ {s:'وقفَ الولدُ خلفَ الشجرةِ.',w:'خلفَ',t:'ظرف مكان'},
+ {s:'يحتفلُ المصريونَ يومَ الخميسِ.',w:'يومَ',t:'ظرف زمان'},
+ {s:'نامَ الطفلُ فوقَ السريرِ.',w:'فوقَ',t:'ظرف مكان'},
+ {s:'سأزورُكَ غدًا.',w:'غدًا',t:'ظرف زمان'},
+ {s:'وضعتُ الكتابَ تحتَ الوسادةِ.',w:'تحتَ',t:'ظرف مكان'},
+ {s:'استيقظتُ فجرًا.',w:'فجرًا',t:'ظرف زمان'},
+ {s:'جلسَ عمرُ عندَ النافذةِ.',w:'عندَ',t:'ظرف مكان'},
+];
+function gZarf(){return()=>{const o=ZAR[R(ZAR.length)];
+ return {tag:'الظرف',q:sentQ('ما نوع الكلمة الملوّنة؟',mark(o.s,o.w)),opts:shuffle(['ظرف زمان','ظرف مكان','فاعل','مفعول به']),ans:o.t,hint:'ظرف الزمان يدل على وقت (صباحًا، غدًا)، وظرف المكان يدل على مكان (أمام، فوق).'}}}
+
+/* ============ الهمزة ============ */
+const QAT=['أكلَ','أخذَ','أحمد','إنسان','أمل','إيمان','أرض','أسرة','أسد','إبراهيم','أنهر','أخت'];
+const WASL=['ابن','اسم','استخدم','انتصر','اكتب','الكتاب','انطلق','اجتهد','استمع','امرأة','اثنان','النيل'];
+function gHamzaType(){return()=>{const qat=Math.random()<.5;const w=qat?QAT[R(QAT.length)]:WASL[R(WASL.length)];
+ return {tag:'همزة القطع والوصل',q:`الهمزة في أول كلمة <mark>${w}</mark> همزة…`,opts:['قطع','وصل'],ans:qat?'قطع':'وصل',hint:'همزة القطع تُنطق دائمًا حتى في وسط الكلام. همزة الوصل تُنطق في بداية الكلام فقط وتسقط في وسطه (مثل: ال التعريف، الأفعال الخماسية والسداسية).'}}}
+function gHamzaSpell(){return()=>{const qat=Math.random()<.5;const w=qat?QAT[R(QAT.length)]:WASL[R(WASL.length)];
+ const rest=w.slice(1);const first=w[0];
+ const forms=uniq(['أ','إ','ا','آ'].map(a=>a+rest));
+ const ans=w;
+ return {tag:'كتابة الهمزة',q:'أيّ كتابة صحيحة؟',opts:shuffle(forms),ans,hint:qat?'همزة القطع تُكتب على ألف: فوقها (أ) في حالة الفتح والضم، وتحتها (إ) في حالة الكسر.':'همزة الوصل تُكتب ألفًا (ا) دون همزة.'}}}
+// stems + correct ending (ء السطر, أ الألف, ؤ, ئ)
+const MUTA_LINE=[['جز'],['شي'],['دف'],['بط'],['مل'],['سو'],['هدو'],['بري'],['ضو'],['عب']].map(a=>({s:a[0],e:'ء'}));
+const MUTA_ALEF=[['قر'],['بد'],['نب'],['ملج'],['مبتد'],['هد'],['منش'],['مرف'],['كاف'],['لج']].map(a=>({s:a[0],e:'أ'}));
+const MUTA_OTHER=[['شاط','ئ'],['قار','ئ'],['لؤل','ؤ'],['تباط','ؤ'],['جر','ؤ']].map(a=>({s:a[0],e:a[1]}));
+function gMuta(sets){return()=>{const L=sets.flat();const o=L[R(L.length)];
+ const hint='انظر إلى حركة الحرف الذي قبل الهمزة: الفتحة ← ألف، الضمة ← واو، الكسرة ← ياء، الساكن ← على السطر.';
+ return {tag:'الهمزة المتطرفة',q:`اكتب الهمزة المتطرفة في الكلمة: <mark>${o.s}_</mark>`,opts:shuffle(['ء','أ','ؤ','ئ'].map(e=>o.s+e)),ans:o.s+o.e,hint}}}
+
+/* ============ فهم النص ============ */
+const COMP={
+ u1:[
+  ['في أي يوم يحتفل المصريون بعيد وفاء النيل؟','١٥ أغسطس',['١٥ أكتوبر','١٥ يناير','١٥ يونيو'],'اقرأ خاتمة درس «لم ألوّث ماء النهر».'],
+  ['ماذا قال المصريون القدماء عن الخير الذي يجلبه النيل؟','أكثر نفعًا من الذهب والفضة',['أقلّ قيمة من الذهب','لا فائدة منه','مثل الفضة تمامًا'],'ابحث عن عبارة «إنّ الخير الذي يجلبه النيل…».'],
+  ['كيف يصبح الأبطال أبطالًا؟','من خلال التجربة والتعلّم',['يولدون أبطالًا','بالحظ فقط','بالقوة فقط'],'اقرأ آخر جملة في درس «بطل حل المشكلات».'],
+  ['إذا لم ينجح الحل الذي اخترتَه، ماذا تفعل؟','تنتقل إلى حلّ آخر',['تستسلم','تكرّر الحل نفسه','تتجاهل المشكلة'],'اقرأ فقرة «اختبار الحلول وتجربتها».'],
+  ['ماذا يعني قول الشاعر «وهو المنوالُ لما لبسوا»؟','صوّر النيل بالمنوال الذي ينسج به الثياب',['وصف النيل بأنه عميق','قصد أن النيل بارد','وصف النيل بأنه سريع'],'المنوال آلة النسيج.'],
+  ['كيف يتصرف المتّوج بطلًا؟','يتعلم من تجربته ويشارك حكمته مع الآخرين',['يخفي تجربته','ينسى المشكلة','يترك الآخرين'],'اقرأ فقرة «تتويج البطل».'],
+ ],
+ u2:[
+  ['ما اللغة التي اقترح الجندي أحمد إدريس أن تكون لغة الرسائل؟','النوبية',['الفرنسية','الإنجليزية','الهيروغليفية'],'اقرأ درس «لغة النصر».'],
+  ['أين تقع النوبة؟','في أقصى جنوب مصر',['في شمال مصر','في شرق مصر','في وسط القاهرة'],'ابحث عن كلمة «أقصى» في الحوار.'],
+  ['ما الثمرة التي تحققت في حرب أكتوبر؟','استرداد أرضنا الغالية',['بناء سدّ جديد','اكتشاف نهر','إغلاق الحدود'],'اقرأ نهاية الحوار.'],
+  ['ما عمل الحمام الزاجل؟','يُرسل بالرسائل إلى مسافات بعيدة',['يحرس البيوت','يحمل الفاكهة','يغنّي للأطفال'],'ارجع إلى درس «الرسالة عبر الزمن».'],
+  ['لماذا كرّر الشاعر كلمة «معًا»؟','ليؤكد أهمية العيش بسلام وتعاون',['لأنه نسي الكلمة','ليجعل القصيدة قصيرة','لأنها كلمة صعبة'],'ارجع إلى شرح الأبيات.'],
+  ['«أمدّ يدي فصافحها» تعبير يدل على…','نشر المحبة والسلام بين الناس',['الغضب','الخوف','التعب'],'ارجع إلى شرح الأبيات.'],
+  ['«تجد قلبي بها يخفق» تعبير يوحي بـ…','شدة الفرح',['شدة الحزن','المرض','النوم'],'ارجع إلى شرح الأبيات.'],
+ ],
+ u3:[
+  ['أيّ جناح زاره عمر في المعرض؟','جناح المكسيك وجناح إسبانيا',['جناح اليابان','جناح الهند','جناح البرازيل'],'اقرأ فقرة «كيف يصبح العالم أجمل؟».'],
+  ['ما سبب سعادة عمر في نهاية الزيارة؟','تعرّف عادات الشعوب وتقاليدها',['ربح جائزة','اشترى هدية','انتهى المعرض'],'اقرأ آخر الفقرة.'],
+  ['ماذا يحدث عندما نحترم اختلافاتنا؟','يصبح العالم أجمل',['نتشابه تمامًا','نتشاجر','نبتعد عن بعضنا'],'ابحث عن قول والد طارق.'],
+ ]
+};
+function gComp(units){return()=>{const L=units.flatMap(u=>COMP[u]);const c=L[R(L.length)];
+ return mcq('فهم النص',c[0],c[1],c[2],c[3],3)}}
+const FICT=[
+ ['قفزتِ الرسالةُ عبرَ آلةِ الزمنِ.','خيال'],
+ ['كان الساعي يحملُ حقيبتَهُ الممتلئةَ بالرسائلِ.','حقيقة'],
+ ['تصلُ الرسالةُ الإلكترونيةُ إلى أيِّ مكانٍ في العالمِ.','حقيقة'],
+ ['في المستقبلِ ستنتقلُ الفكرةُ من رأسِ صاحبِها إلى الآخرِ دونَ كلامٍ.','خيال'],
+];
+function gFact(){return()=>{const c=FICT[R(FICT.length)];
+ return {tag:'حقيقة أم خيال',q:sentQ('هل الجملة <mark>حقيقة</mark> أم <mark>خيال</mark>؟',c[0]),opts:['حقيقة','خيال'],ans:c[1],hint:'الحقيقة شيء يحدث فعلًا في الواقع. الخيال شيء لا يمكن أن يحدث.'}}}
+
+/* ============ الوحدات ============ */
+const UNITS=[
+ {id:'u1',name:'نيلنا أمانة',em:'🌊',color:'#1C7ED6',desc:'مفردات · المفعول به · همزة القطع والوصل',
+  gens:[gVocabMeaning(['u1']),gVocabMeaning(['u1']),gAnt(['u1']),gPlural(['u1']),gRoot(),gObjPick(['s','k']),gObjRole(['s','k']),gObjSign(['s','k']),gHamzaType(),gHamzaType(),gHamzaSpell(),gComp(['u1'])]},
+ {id:'u2',name:'فن التواصل',em:'🕊️',color:'#2F9E44',desc:'مفردات · جمع المؤنث والمثنى · الهمزة على السطر',
+  gens:[gVocabMeaning(['u2']),gVocabMeaning(['u2']),gAnt(['u2']),gPlural(['u2']),gObjPick(['fs','d','ms']),gObjSign(['fs','d','ms']),gObjSign(['fs','d','ms']),gObjRole(['fs','d','ms']),gMuta([MUTA_LINE]),gMuta([MUTA_LINE]),gComp(['u2']),gComp(['u2']),gFact()]},
+ {id:'u3',name:'جمال الاختلاف',em:'🎨',color:'#9C36B5',desc:'مفردات · المفعول لأجله · الظرف · الهمزة على الألف',
+  gens:[gVocabMeaning(['u3']),gAnt(['u3']),gPlural(['u3']),gLajlih(),gLajlih(),gLajlih(),gZarf(),gZarf(),gZarf(),gMuta([MUTA_ALEF]),gMuta([MUTA_ALEF]),gComp(['u3'])]},
+];
+const ALLG=UNITS.flatMap(u=>u.gens);
+UNITS.push({id:'big',name:'المراجعة الكبرى',em:'🏆',color:'#E8590C',desc:'كل الوحدات معًا',gens:[...ALLG,gMuta([MUTA_LINE,MUTA_ALEF,MUTA_OTHER]),gMuta([MUTA_LINE,MUTA_ALEF,MUTA_OTHER])]});
+
+function buildRound(u,n=10){const seen=new Set(),out=[];let guard=0;
+ while(out.length<n&&guard++<300){const q=u.gens[R(u.gens.length)]();if(!seen.has(q.q)){seen.add(q.q);out.push(q)}}return out}
+
+/* ============ التقدم ============ */
+const KEY='arabic-stars-v1';
+const save=JSON.parse(localStorage.getItem(KEY)||'{}');
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
+const totalStars=()=>Object.values(save).reduce((a,b)=>a+b,0);
+function updTotal(){document.getElementById('totalStars').textContent='⭐ '+totalStars()}
+
+/* ============ الصوت ============ */
+let ARVOICE=null;
+function pickVoice(){const vs=speechSynthesis.getVoices();ARVOICE=vs.find(v=>/^ar/i.test(v.lang))||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(t){if(!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,' '));u.lang='ar-SA';if(ARVOICE)u.voice=ARVOICE;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+
+/* ============ الشاشات ============ */
+const app=document.getElementById('app');
+function confetti(){const c=document.getElementById('confetti');const cols=['#E8590C','#2F9E44','#1C7ED6','#F59F00','#9C36B5'];
+ for(let i=0;i<60;i++){const p=document.createElement('i');p.className='pc';p.style.left=R(100)+'vw';p.style.background=cols[R(5)];p.style.animationDelay=(Math.random()*.6)+'s';c.appendChild(p);setTimeout(()=>p.remove(),3200)}}
+
+function home(){
+ updTotal();
+ app.innerHTML=`<h1>أهلًا يا بطل! 👋</h1><p class="sub">اللغة العربية – الصف الخامس الابتدائي – الفصل الدراسي الأول. اختر وحدة وابدأ التحدي.</p>
+ <div class="units">${UNITS.map(u=>`<button class="card" style="background:${u.color}" data-u="${u.id}"><span class="em">${u.em}</span><span class="t">${u.name}</span><span class="d">${u.desc}</span><span class="b">أفضل نتيجة: ${'⭐'.repeat(Math.min(save[u.id]||0,10))||'—'}</span></button>`).join('')}</div>`;
+ app.querySelectorAll('.card').forEach(b=>b.onclick=()=>play(UNITS.find(u=>u.id===b.dataset.u)));
+}
+
+function play(u){
+ const qs=buildRound(u);let i=0,stars=0;
+ function show(){
+  const q=qs[i];let tries=0,done=false;
+  app.innerHTML=`<div class="top"><button class="home" id="hm">🏠</button><div class="bar"><i style="width:${i/qs.length*100}%"></i></div><b>${i+1}/${qs.length}</b></div>
+  <div class="panel"><span class="tag">${q.tag}</span>
+  <div class="q">${q.q}${('speechSynthesis' in window)?'<button class="speak" id="sp" aria-label="استمع">🔊</button>':''}</div>
+  <div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div>
+  <div class="hint" id="hint"></div><div id="next"></div></div>`;
+  document.getElementById('hm').onclick=home;
+  const sp=document.getElementById('sp');if(sp)sp.onclick=()=>speak(q.q);
+  const btns=[...app.querySelectorAll('.opt')];
+  btns.forEach(b=>b.onclick=()=>{
+   if(done)return;
+   if(q.opts[+b.dataset.k]===q.ans){done=true;b.classList.add('ok');if(tries===0){stars++;}
+    finish(tries===0?'🌟 أحسنت!':'👍 صحيح!');}
+   else{tries++;b.classList.add('bad');b.disabled=true;
+    const h=document.getElementById('hint');h.style.display='block';h.textContent='💡 تلميح: '+q.hint;
+    if(tries>=2){done=true;btns.forEach(x=>{if(q.opts[+x.dataset.k]===q.ans)x.classList.add('glow')});finish('الإجابة الصحيحة تلمع ✨')}}
+  });
+  function finish(msg){document.getElementById('next').innerHTML=`<p style="font-size:22px;font-weight:800;margin:14px 0 4px">${msg}</p><button class="btn" id="nx">${i+1<qs.length?'التالي ⬅':'النتيجة 🏁'}</button>`;
+   document.getElementById('nx').onclick=()=>{i++;i<qs.length?show():end()}}
+ }
+ function end(){
+  save[u.id]=Math.max(save[u.id]||0,stars);persist();updTotal();
+  const msg=stars>=9?'رائع جدًا! أنت بطل العربية 🏆':stars>=6?'عمل جميل! تابع التدريب 💪':'حاول مرة أخرى، ستتحسن بسرعة 🌱';
+  if(stars>=6)confetti();
+  app.innerHTML=`<div class="panel"><p class="big">${stars>=9?'🏆':stars>=6?'🎉':'🌱'}</p><h1>${stars} من ${qs.length}</h1><p class="sub">${msg}</p><p style="font-size:30px">${'⭐'.repeat(stars)}</p>
+  <button class="btn" id="again">العب مرة أخرى</button><button class="btn alt" id="hm2">القائمة</button></div>`;
+  document.getElementById('again').onclick=()=>play(u);document.getElementById('hm2').onclick=home;
+ }
+ show();
+}
+home();
+if('serviceWorker' in navigator && location.protocol.startsWith('http') && !/localhost|127\.0\.0\.1/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
